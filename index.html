@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Véu de Cartas — Lenormand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Partículas de fundo animadas -->
+  <canvas id="particles"></canvas>
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-wrap">
+      <div class="home-sigil">✦</div>
+      <h1 class="home-title">Véu de Cartas</h1>
+      <p class="home-sub">Oráculo Lenormand</p>
+      <p class="home-desc">Concentre-se em sua pergunta.<br>Quando estiver pronto, escolha sua tiragem.</p>
+
+      <div class="spread-grid">
+        <button class="spread-btn" onclick="startReading('single')">
+          <span class="spread-icon">◈</span>
+          <span class="spread-name">Carta do Dia</span>
+          <span class="spread-desc">1 carta · Foco e direção</span>
+        </button>
+        <button class="spread-btn" onclick="startReading('three')">
+          <span class="spread-icon">◈ ◈ ◈</span>
+          <span class="spread-name">Linha do Tempo</span>
+          <span class="spread-desc">3 cartas · Passado · Presente · Futuro</span>
+        </button>
+        <button class="spread-btn" onclick="startReading('cross')">
+          <span class="spread-icon">✛</span>
+          <span class="spread-name">Cruz das 5</span>
+          <span class="spread-desc">5 cartas · Situação completa</span>
+        </button>
+        <button class="spread-btn featured" onclick="startReading('grand')">
+          <span class="spread-icon">⊞</span>
+          <span class="spread-name">Grand Tableau</span>
+          <span class="spread-desc">9×4 cartas · Leitura completa da vida</span>
+        </button>
+      </div>
+
+      <button class="btn-ghost" onclick="showScreen('history')">
+        ✦ Ver histórico de leituras
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== TELA DE LEITURA ===================== -->
+  <div id="screen-reading" class="screen">
+
+    <header class="reading-header">
+      <button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+      <div class="reading-header-center">
+        <h2 id="reading-title">Carta do Dia</h2>
+        <p id="reading-instruction">Clique nas cartas para revelá-las</p>
+      </div>
+      <div style="width:80px"></div>
+    </header>
+
+    <!-- Área onde as cartas são renderizadas -->
+    <div id="spread-area" class="spread-area"></div>
+
+    <!-- Interpretação — aparece após todas as cartas serem reveladas -->
+    <div id="interpretation" class="interpretation hidden">
+      <div class="interp-header">
+        <h3 class="interp-title">✦ Interpretação da Tiragem</h3>
+      </div>
+      <div id="interp-body" class="interp-body"></div>
+      <div class="interp-actions">
+        <button class="btn-primary" onclick="saveReading()">Salvar leitura</button>
+        <button class="btn-ghost" onclick="copyReading()">Copiar texto</button>
+        <button class="btn-ghost" onclick="showScreen('home')">Nova tiragem</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== TELA DE HISTÓRICO ===================== -->
+  <div id="screen-history" class="screen">
+
+    <header class="reading-header">
+      <button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+      <div class="reading-header-center">
+        <h2>Histórico de Leituras</h2>
+        <p>Suas tiragens salvas</p>
+      </div>
+      <button class="btn-ghost-sm" onclick="clearHistory()">Limpar</button>
+    </header>
+
+    <div id="history-list" class="history-list"></div>
+    <div id="history-empty" class="empty-state">
+      <p class="empty-icon">✦</p>
+      <p>Nenhuma leitura salva ainda.<br>Faça sua primeira tiragem!</p>
+    </div>
+
+  </div>
+
+  <!-- ===================== MODAL DE DETALHE DA CARTA ===================== -->
+  <div id="card-modal" class="modal-overlay" onclick="closeCardModal(event)">
+    <div class="card-modal-box">
+      <button class="modal-close" onclick="closeCardModal()">✕</button>
+      <div id="modal-card-symbol" class="modal-symbol"></div>
+      <h3 id="modal-card-name" class="modal-card-name"></h3>
+      <p id="modal-card-number" class="modal-card-number"></p>
+      <div class="modal-divider"></div>
+      <div id="modal-keywords" class="modal-keywords"></div>
+      <p id="modal-meaning" class="modal-meaning"></p>
+      <div class="modal-divider"></div>
+      <p class="modal-aspect"><strong>Amor:</strong> <span id="modal-love"></span></p>
+      <p class="modal-aspect"><strong>Trabalho:</strong> <span id="modal-work"></span></p>
+      <p class="modal-aspect"><strong>Saúde:</strong> <span id="modal-health"></span></p>
+    </div>
+  </div>
+
+  <!-- Toast de confirmação -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

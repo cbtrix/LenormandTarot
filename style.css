@@ -1,0 +1,809 @@
+/* =============================================
+   VARIÁVEIS — tema místico escuro com dourado
+   ============================================= */
+:root {
+  --bg:       #07080d;
+  --surface:  #0e0f18;
+  --surface2: #161825;
+  --border:   #2a2d45;
+  --gold:     #c9a84c;
+  --gold2:    #e8cg7a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --text:     #e8e4d8;
+  --muted:    #7a7590;
+  --muted2:   #a09bb8;
+  --danger:   #e07070;
+  --font-title: 'Cinzel', serif;
+  --font-body:  'Cormorant Garamond', serif;
+  --font-ui:    'Raleway', sans-serif;
+  --radius: 12px;
+  --card-w: 100px;
+  --card-h: 150px;
+}
+
+/* =============================================
+   RESET E BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Canvas de partículas (fundo) */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =============================================
+   SISTEMA DE TELAS
+   ============================================= */
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   TELA INICIAL
+   ============================================= */
+.home-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  text-align: center;
+}
+
+.home-sigil {
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.1); }
+}
+
+.home-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+
+.home-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+}
+
+.home-desc {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--muted2);
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+/* Grid de tiragens */
+.spread-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.spread-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Brilho dourado ao passar o mouse */
+.spread-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spread-btn:hover::before { opacity: 1; }
+.spread-btn:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(201,168,76,0.12);
+}
+
+.spread-btn.featured {
+  grid-column: 1 / -1;
+  border-color: rgba(201,168,76,0.3);
+}
+
+.spread-icon {
+  font-size: 1.2rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.spread-name {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+}
+
+.spread-desc {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* =============================================
+   BOTÕES
+   ============================================= */
+.btn-primary {
+  background: var(--gold);
+  color: #07080d;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 24px;
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: var(--muted2);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-ghost-sm {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost-sm:hover { border-color: var(--danger); color: var(--danger); }
+
+.btn-back {
+  background: transparent;
+  border: none;
+  color: var(--muted2);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 8px;
+  width: 80px;
+  text-align: left;
+}
+
+.btn-back:hover { color: var(--gold); }
+
+/* =============================================
+   HEADER DA TELA DE LEITURA
+   ============================================= */
+.reading-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reading-header-center {
+  text-align: center;
+}
+
+.reading-header h2 {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--text);
+}
+
+.reading-header p {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* =============================================
+   ÁREA DAS CARTAS
+   ============================================= */
+.spread-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 32px;
+  min-height: 280px;
+}
+
+/* Layout da Cruz */
+.spread-area.layout-cross {
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left center right"
+    ". bottom ."
+    ". extra .";
+  grid-template-columns: repeat(3, var(--card-w));
+  grid-template-rows: auto;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Labels posicionais para Cruz */
+.pos-label {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+
+/* Grand Tableau — grid 9x4 */
+.spread-area.layout-grand {
+  display: grid;
+  grid-template-columns: repeat(9, var(--card-w));
+  gap: 8px;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* =============================================
+   CARTA (componente principal)
+   ============================================= */
+.card-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Perspectiva para animação 3D */
+.card-scene {
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 10px;
+}
+
+/* Carta virada = rotaciona 180deg no eixo Y */
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Face comum (frente e verso) */
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---- VERSO (fundo padrão) ---- */
+.card-back {
+  background: var(--surface);
+  transition: box-shadow 0.2s;
+}
+
+.card-scene:hover .card-back {
+  box-shadow: 0 0 24px rgba(201,168,76,0.2);
+  border-color: rgba(201,168,76,0.4);
+}
+
+/* Padrão geométrico no verso */
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 7px;
+}
+
+.card-back-sigil {
+  font-size: 1.8rem;
+  color: rgba(201,168,76,0.25);
+  user-select: none;
+}
+
+/* ---- FRENTE ---- */
+.card-front {
+  background: var(--surface2);
+  transform: rotateY(180deg);
+  flex-direction: column;
+  padding: 8px 6px;
+  gap: 4px;
+}
+
+.card-front::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.card-number {
+  font-family: var(--font-title);
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.card-symbol {
+  font-size: 2rem;
+  line-height: 1;
+  margin: 4px 0;
+}
+
+.card-name-text {
+  font-family: var(--font-title);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.card-keywords-text {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Grand Tableau: cartas menores */
+.card-scene.small {
+  --card-w: 72px;
+  width: 72px;
+  height: 108px;
+}
+
+.card-scene.small .card-symbol { font-size: 1.4rem; }
+.card-scene.small .card-name-text { font-size: 0.5rem; }
+.card-scene.small .card-keywords-text { display: none; }
+
+/* =============================================
+   INTERPRETAÇÃO
+   ============================================= */
+.interpretation {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+}
+
+.interpretation.hidden { display: none; }
+
+.interp-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.interp-title {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.interp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+/* Bloco de cada carta na interpretação */
+.interp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.interp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.interp-pos {
+  font-family: var(--font-title);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.interp-card-name {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.interp-card-keys {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.interp-card-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--muted2);
+  line-height: 1.8;
+}
+
+/* Bloco de síntese geral */
+.interp-synthesis {
+  background: linear-gradient(135deg, var(--surface), rgba(201,168,76,0.05));
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+
+.interp-synthesis h4 {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.interp-synthesis p {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.interp-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =============================================
+   HISTÓRICO
+   ============================================= */
+.history-list {
+  max-width: 680px;
+  margin: 32px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.history-item:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateX(4px);
+}
+
+.history-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.history-spread-name {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.history-date {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.history-cards-preview {
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.history-synthesis {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--muted2);
+  overflow: hidden;
+  display: block;
+  max-height: 3.2em;    /* 2 linhas × line-height 1.6 */
+  line-height: 1.6;
+}
+
+/* =============================================
+   MODAL DE DETALHE DA CARTA
+   ============================================= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.card-modal-box {
+  background: var(--surface);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  animation: popIn 0.25s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.93) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+
+.modal-close:hover { color: var(--text); }
+
+.modal-symbol {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.modal-card-name {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  text-align: center;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.modal-card-number {
+  text-align: center;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.modal-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 16px 0;
+}
+
+.modal-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.kw-tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.2);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--gold);
+}
+
+.modal-meaning {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--muted2);
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.modal-aspect {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--muted2);
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+.modal-aspect strong {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+/* =============================================
+   ESTADO VAZIO
+   ============================================= */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size: 2rem;
+  color: rgba(201,168,76,0.3);
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* =============================================
+   TOAST
+   ============================================= */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 9999;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =============================================
+   RESPONSIVO
+   ============================================= */
+@media (max-width: 700px) {
+  .home-title { font-size: 2rem; }
+  .spread-grid { grid-template-columns: 1fr; }
+  .spread-btn.featured { grid-column: 1; }
+  :root { --card-w: 80px; --card-h: 120px; }
+  .reading-header { padding: 16px; }
+  .spread-area.layout-grand { grid-template-columns: repeat(6, 60px); }
+}
